@@ -9,7 +9,7 @@ CAD에서 넘어온 형상·조립 계층·단위·축을 확인합니다. CAD I
 ## 따라하기
 
 1. 강사가 CAD Converter 사용 가능 여부를 확인합니다. 가능하면 STP를 Import하여 `outputs/cad_import.usd`로 변환합니다. GUI의 Convert Options는 Override Up-Axis `Z-Axis`, Unit `Meters`, Instancing Style `None`으로 둡니다. 입력·출력 경로, 단위 옵션, 사용 변환기를 기록합니다.
-2. 같은 변환을 코드로 실행해 봅니다. Script Editor에서 `scripts/14_cad_convert.py` 전체를 실행하면 같은 옵션으로 변환한 뒤 새 변환본과 제공 USD의 축·단위·높이를 나란히 출력합니다. GUI로 이미 `cad_import.usd`를 만들었다면 스크립트의 `OUTPUT` 이름을 바꿉니다. 옵션 값(예: `sceneOpMetersPerUnit`)을 바꿔 다시 변환하면 단위 설정이 결과에 주는 영향을 비교할 수 있습니다.
+2. 같은 변환을 코드로 실행해 봅니다. Script Editor에서 `scripts/14_cad_convert.py` 전체를 실행하면 같은 옵션으로 변환한 뒤 새 변환본과 제공 USD의 축·단위·높이를 나란히 출력합니다. GUI로 이미 `cad_import.usd`를 만들었다면 스크립트의 `OUTPUT` 이름을 바꿉니다. 옵션 값(예: `dMetersPerUnit`)을 바꿔 다시 변환하면 단위 설정이 결과에 주는 영향을 비교할 수 있습니다.
 3. 변환기가 없으면 제공 USD를 열고 기록지에 “기변환 USD 활용”이라고 씁니다.
 4. defaultPrim, upAxis, metersPerUnit, 장비 높이 및 계층을 확인합니다. 제공 USD는 Z-up, 1m/unit이며 바운드 높이는 약 2.108m입니다. 새 변환 결과는 이 값과 비교합니다.
 5. Measure가 제공되면 외형 높이를 측정합니다. 도면의 치수 방향·대상과 같은지 먼저 확인합니다. 바운드 높이는 정밀 CAD 치수 검증을 대신하지 않습니다.

@@ -15,12 +15,13 @@ def main():
     OUTPUT = ROOT / "outputs/cad_import.usd"     # 원본 USD와 다른 이름으로 저장합니다.
     REFERENCE = ROOT / "shared/assets/cad/BX200L-C001.usd"
 
-    # GUI의 Convert Options와 같은 값입니다.
+    # GUI의 Convert Options와 같은 값입니다 (omni.kit.converter.hoops_core 511.x 기준 키 이름).
     OPTIONS = {
-        "sceneOpUpAxis": 2,           # Override Up-Axis: Z-Axis (0=기본, 1=Y, 2=Z)
-        "sceneOpMetersPerUnit": 1.0,  # Unit: Meters (0.0이면 원본 단위 유지)
-        "instancingStyle": 0,         # Instancing Style: None
-        "tessLOD": 2,                 # Tessellation: 기본값 (0=매우 낮음 ~ 4=매우 높음)
+        "upAxis": 2,           # Override Up-Axis: Z-Axis (0=원본 파일 축, 1=Y, 2=Z)
+        "iUpAxis": 2,          # upAxis와 같은 값을 함께 넣어야 Z-up이 적용됩니다.
+        "dMetersPerUnit": 1.0, # Unit: Meters (0.0이면 원본 단위 유지)
+        "instancingStyle": 0,  # Instancing Style: None (0=None, 1=Reference, 2=Instanceable)
+        "tessLOD": 2,          # Tessellation: 기본값 (0=매우 낮음 ~ 4=매우 높음)
     }
 
     if not INPUT.is_file():
