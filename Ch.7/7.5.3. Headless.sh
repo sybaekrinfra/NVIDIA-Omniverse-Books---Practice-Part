@@ -4,6 +4,4 @@ cd $HOME/IsaacLab
   --num_envs=1 \
   --max_iterations=1000 \
   --seed=42 \
-  --viz=kit
   physics=physx
-  

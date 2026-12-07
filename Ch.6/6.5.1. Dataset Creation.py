@@ -1,9 +1,23 @@
 import asyncio
+import inspect
 import os
 import random
 import carb.settings
+import numpy as np
 import omni.replicator.core as rep
 import omni.usd
+
+# NumPy 2.4+ removed fix_imports from np.save; BasicWriter still passes it.
+if "fix_imports" not in inspect.signature(np.save).parameters:
+    _orig_save = np.save
+
+    def _compat_save(file, arr, allow_pickle=True, *args, **kwargs):
+        kwargs.pop("fix_imports", None)
+        return _orig_save(file, arr, allow_pickle=allow_pickle)
+
+    if not getattr(np.save, "_compat", False):
+        _compat_save._compat = True
+        np.save = _compat_save
 
 OUTPUT_DIR = os.path.join(os.path.expanduser("~"), 
 "_out_basic_writer_rand")

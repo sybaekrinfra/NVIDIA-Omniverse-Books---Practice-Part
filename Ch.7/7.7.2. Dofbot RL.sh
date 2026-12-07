@@ -1,10 +1,10 @@
 cd ~/IsaacLab && PYTHONPATH="$HOME" \
-./isaaclab.sh train \
+  ./isaaclab.sh train \
   --rl_library rsl_rl \
-  --task Dofbot-Reach-IK-Direct-v0 \
+  --task Dofbot-V2-PickPlace-Reach-Direct-v0 \
   --external_callback dofbot_rl.tasks.register_tasks \
   --device cuda:0 \
   --num_envs 16 \
-  --max_iterations 1000 \
+  --max_iterations 200 \
+  --run_name reach \
   --viz kit
-  

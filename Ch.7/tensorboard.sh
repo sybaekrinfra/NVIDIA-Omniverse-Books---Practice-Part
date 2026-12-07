@@ -4,7 +4,7 @@ set -e
 
 ISAACLAB_DIR="$HOME/IsaacLab"
 LOG_DIR="${1:-$ISAACLAB_DIR/logs}"
-DOFBOT_LOG_DIR="$HOME/Desktop/dofbot_rl/train_result"
+DOFBOT_LOG_DIR="$HOME/dofbot_rl/train_result"
 PORT="${2:-6006}"
 HOST="0.0.0.0"
 
