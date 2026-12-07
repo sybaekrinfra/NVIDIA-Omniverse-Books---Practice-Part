@@ -24,7 +24,9 @@ def main():
     }
 
     if not INPUT.is_file():
-        raise RuntimeError(f"CAD 파일이 없습니다: {INPUT}")
+        raise RuntimeError(f"CAD 파일이 없습니다: {INPUT}\n"
+                           "저장소가 ~/NVIDIA-Omniverse-Books---Practice-Part 에 있는지, "
+                           "터미널에서 git pull로 최신 상태를 받았는지 확인하세요.")
     if OUTPUT.exists():
         raise RuntimeError(f"이미 결과가 있습니다. OUTPUT 이름을 바꾸세요: {OUTPUT}")
     OUTPUT.parent.mkdir(exist_ok=True)
@@ -50,7 +52,13 @@ def main():
 
     async def convert():
         print("[1/3] 변환 시작:", INPUT.name, "->", OUTPUT)
-        result = await get_instance().create_converter_task(str(INPUT), str(OUTPUT), OPTIONS)
+        # 변환기는 옵션의 키와 값을 모두 문자열로 받습니다 (Dict[str, str]).
+        options = {key: str(value) for key, value in OPTIONS.items()}
+        try:
+            result = await get_instance().create_converter_task(str(INPUT), str(OUTPUT), options)
+        except Exception as error:
+            print("변환 중 오류:", type(error).__name__, error)
+            return
         print("[2/3] 변환 결과:", result)
         if not OUTPUT.is_file():
             print("결과 파일이 만들어지지 않았습니다. Console의 오류를 확인하세요.")
